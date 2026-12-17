@@ -1,0 +1,56 @@
+# 运行设置（可自行修改）
+paths:
+  db: data/leads.db
+  cache_dir: data/cache
+  log: logs/skill.log
+
+# 缓存有效期（天）：到期后才会重新研究对应部分
+cache_ttl_days:
+  company: 30
+  products: 30
+  contacts: 14
+  website_research: 30
+
+email:
+  company: "Your Company Ltd."
+  website: "https://example.com/"
+  # 发送成功后，是否用 IMAP APPEND 自动把副本存入“已发送”文件夹
+  archive_sent: true
+  # {name} 取自 .env 的 SENDER_NAME；为空时自动省略该行
+  signature: |
+    Best regards,
+    {name}
+    Your Company Ltd.
+    https://example.com/
+  # 首封开发信正文长度（英文单词等效值，仅告警不拦截）
+  max_words: 150
+  min_words: 60
+  # 同一客户+同一邮箱+同一邮件类型，N 天内不重复发送
+  resend_block_days: 60
+
+send:
+  # 发送模式：approval=人工审批（默认，只有用户批准后才发送）
+  mode: approval
+  # 每封邮件间隔秒数（防被判定垃圾邮件）
+  rate_limit_seconds: 20
+  # 每日发送上限（999999 = 不设数量上限；仍受间隔秒数与防重规则约束）
+  daily_limit: 999999
+
+followup:
+  first_followup_days: 5
+  second_followup_days: 10
+  max_followups: 3
+
+sync:
+  # 每次 IMAP 同步最多取多少封新邮件
+  imap_fetch_limit: 50
+
+search:
+  engine: cnbing
+
+# 每日客户线索日报（scripts/daily_report.py，Windows 计划任务每天 08:00 调用）
+report:
+  recipient: your-mail@gmail.com
+  daily_count: 50
+  target_countries: [Germany, Poland, Romania, Ukraine, Vietnam, Philippines]
+  report_dir: reports

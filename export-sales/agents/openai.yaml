@@ -1,0 +1,6 @@
+interface:
+  display_name: "外贸销售自动化"
+  short_description: "海外储能客户搜索、评分、开发信生成与邮件跟进"
+
+policy:
+  allow_implicit_invocation: false
