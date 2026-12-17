@@ -1,0 +1,8 @@
+{
+  "vault": "C:\\Users\\<your-name>\\Desktop\\Universe storage",
+  "model": "qwen2.5:7b-instruct",
+  "ollama_url": "http://127.0.0.1:11434",
+  "store_folder": "Learning Review",
+  "max_source_chars": 16000,
+  "request_timeout_seconds": 300
+}

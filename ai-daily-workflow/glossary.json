@@ -1,0 +1,36 @@
+{
+  "known_acronyms": [
+    "AI", "AGI", "LLM", "GPT", "RAG", "MCP", "API", "NLP", "CV", "ML", "DL",
+    "GPU", "TPU", "CPU", "RL", "RLHF", "SFT", "DPO", "PPO", "LoRA", "MoE",
+    "CLI", "SDK", "IDE", "OCR", "ASR", "TTS", "STT", "CoT", "ReAct",
+    "UI", "UX", "PM", "CEO", "CTO", "CIO", "AIGC", "SaaS", "PaaS", "IaaS",
+    "SLA", "KPI", "OKR", "JSON", "SQL", "HTML", "CSS", "JS", "TS", "OSS",
+    "MVP", "B2B", "B2C", "C2C", "ROI", "FYI", "FAQ", "MaaS", "VLM", "LMM", "SLM",
+    "OAuth", "SSO", "JWT", "REST", "HTTP", "HTTPS", "URL", "URI", "NoSQL",
+    "AR", "VR", "MR", "XR", "IoT", "OS", "IOS", "WWW", "USD", "CNY", "IPO",
+    "DAU", "MAU", "GMV", "LTV", "CAC", "NPS", "CSAT", "SEO", "SEM", "CRM",
+    "ERP", "CMS", "CDN", "DNS", "TCP", "UDP", "IP", "LAN", "WAN", "VPN", "SSH",
+    "CI", "CD", "MLOps", "LLMOps", "PWA", "GPU", "CPU", "RAM", "ROM", "SSD", "HDD",
+    "PDF", "CSV", "XML", "YAML", "DOM", "AI", "AGI", "LLM"
+  ],
+  "known_terms": [
+    "ai agent", "agent", "智能体", "多模态", "multimodal", "prompt", "提示词",
+    "微调", "fine-tuning", "蒸馏", "distillation", "对齐", "alignment",
+    "世界模型", "world model", "具身智能", "embodied ai", "向量数据库", "vector database",
+    "embedding", "嵌入", "token", "上下文", "context window", "推理", "reasoning",
+    "幻觉", "hallucination", "知识库", "rag", "检索增强", "mcp", "claude code",
+    "codex", "cursor", "copilot", "大模型", "llm", "通用人工智能", "agi",
+    "生成式ai", "generative ai", "aigc", "智能助手", "assistant", "工作流", "workflow",
+    "自动化", "automation", "人形机器人", "humanoid robot", "自动驾驶", "autonomous driving",
+    "openai", "anthropic", "gpt", "gemini", "llama", "deepseek", "混元", "文心",
+    "通义", "豆包", "kimi", "claude", "agentic", "agentic ai", "multi-agent", "多智能体",
+    "computer use", "工具调用", "tool use", "function calling", "语义搜索", "semantic search",
+    "transformer", "注意力机制", "attention", "扩散模型", "diffusion model", "语音合成", "tts",
+    "语音识别", "asr", "ocr", "图像生成", "text-to-image", "视频生成", "text-to-video",
+    "sora", "多模态大模型", "vlm", "端侧模型", "on-device", "开源模型", "open source",
+    "闭源", "fine-tune", "lora", "量化", "quantization", "token成本", "api", "插件", "plugin",
+    "code interpreter", "sandbox", "沙箱", "memory", "记忆", "长期记忆", "知识图谱",
+    "graph rag", "agent框架", "langchain", "langgraph", "autogen", "crewai",
+    "openai api", "anthropic api", "ai agent", "智能体"
+  ]
+}

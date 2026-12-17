@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <title>Obsidian 学习教练</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <a class="brand" href="/" aria-label="Obsidian 学习教练首页">
+          <span class="brand-mark">R</span>
+          <span>
+            <strong>Obsidian 学习教练</strong>
+            <small>先理解，再取回</small>
+          </span>
+        </a>
+        <div class="topbar-actions">
+          <button class="status-pill" id="statusPill" type="button" title="检查本地服务">
+            <span class="status-dot"></span>
+            <span id="statusText">正在检查本地模型</span>
+          </button>
+          <button class="icon-button" id="settingsButton" type="button" title="设置">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 15.2a3.2 3.2 0 1 0 0-6.4 3.2 3.2 0 0 0 0 6.4Z"></path>
+              <path d="M19.4 15a1.7 1.7 0 0 0 .34 1.88l.06.06-2.83 2.83-.06-.06A1.7 1.7 0 0 0 15 19.37a1.7 1.7 0 0 0-1 .63 1.7 1.7 0 0 0-.37 1.07V21h-4v-.09A1.7 1.7 0 0 0 8.6 19.3a1.7 1.7 0 0 0-1.88.34l-.06.06-2.83-2.83.06-.06A1.7 1.7 0 0 0 4.23 15a1.7 1.7 0 0 0-.63-1 1.7 1.7 0 0 0-1.07-.37H2.5v-4h.09A1.7 1.7 0 0 0 4.2 8.6a1.7 1.7 0 0 0-.34-1.88l-.06-.06 2.83-2.83.06.06A1.7 1.7 0 0 0 8.57 4.23a1.7 1.7 0 0 0 1-.63 1.7 1.7 0 0 0 .37-1.07V2.5h4v.09a1.7 1.7 0 0 0 1.7 1.64 1.7 1.7 0 0 0 1.88-.34l.06-.06 2.83 2.83-.06.06a1.7 1.7 0 0 0-.34 1.88 1.7 1.7 0 0 0 .63 1 1.7 1.7 0 0 0 1.07.37h.09v4h-.09A1.7 1.7 0 0 0 19.4 15Z"></path>
+            </svg>
+          </button>
+        </div>
+      </header>
+
+      <div class="workspace">
+        <aside class="library-panel">
+          <div class="panel-heading">
+            <div>
+              <p class="eyebrow">学习范围</p>
+              <h2>选择笔记</h2>
+            </div>
+            <span class="selection-count" id="selectionCount">0</span>
+          </div>
+
+          <label class="search-field">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="11" cy="11" r="6.5"></circle>
+              <path d="m16 16 4 4"></path>
+            </svg>
+            <input id="noteSearch" type="search" placeholder="搜索文件名…" autocomplete="off" />
+          </label>
+
+          <div class="vault-line">
+            <span class="vault-icon">V</span>
+            <span id="vaultLabel">读取 vault…</span>
+          </div>
+
+          <div class="note-list" id="noteList" aria-live="polite">
+            <div class="skeleton-row"></div>
+            <div class="skeleton-row"></div>
+            <div class="skeleton-row short"></div>
+          </div>
+
+          <div class="learning-options">
+            <label>
+              <span>想重点理解什么？</span>
+              <textarea
+                id="focusInput"
+                rows="2"
+                placeholder="可选，例如：大模型原理、RAG、端侧 AI"
+              ></textarea>
+            </label>
+            <div class="option-row">
+              <label for="questionCount">题量</label>
+              <select id="questionCount">
+                <option value="3">3 题 · 快速</option>
+                <option value="4">4 题 · 标准</option>
+                <option value="5">5 题 · 深入</option>
+              </select>
+            </div>
+            <button class="primary-button full-width" id="startButton" type="button">
+              先讲解，再测试
+            </button>
+            <p class="privacy-note">默认使用本机 Ollama，笔记内容不离开电脑。</p>
+          </div>
+        </aside>
+
+        <main class="main-panel">
+          <section class="empty-state" id="emptyState">
+            <div class="empty-visual" aria-hidden="true">
+              <span class="orb orb-one"></span>
+              <span class="orb orb-two"></span>
+              <div class="paper-card card-back"></div>
+              <div class="paper-card card-front">
+                <span>01</span>
+                <strong>先建立知识骨架</strong>
+                <i></i><i></i><i class="short"></i>
+              </div>
+            </div>
+            <p class="eyebrow">不再面对空白问题</p>
+            <h1>把一篇笔记，变成一次真正的学习。</h1>
+            <p class="empty-copy">
+              从左侧选择笔记。应用会先根据原文讲清概念、关系和边界，再合上资料开始闭卷取回。
+            </p>
+            <div class="flow-steps">
+              <span><b>1</b> 读懂内容</span>
+              <span class="flow-line"></span>
+              <span><b>2</b> 闭卷回忆</span>
+              <span class="flow-line"></span>
+              <span><b>3</b> 安排复习</span>
+            </div>
+          </section>
+
+          <section class="loading-state is-hidden" id="loadingState">
+            <div class="thinking-ring"><span></span></div>
+            <p class="eyebrow">正在备课</p>
+            <h2 id="loadingTitle">读取笔记并建立知识地图</h2>
+            <p id="loadingDetail">本地模型需要一点时间理解长笔记，请不要关闭窗口。</p>
+            <div class="loading-steps">
+              <span class="active">提取重点章节</span>
+              <span>组织测前讲解</span>
+              <span>设计闭卷问题</span>
+            </div>
+          </section>
+
+          <section class="lesson-view is-hidden" id="lessonView">
+            <div class="content-heading">
+              <div>
+                <p class="eyebrow">测前讲解 · 不计分</p>
+                <h1 id="lessonTitle"></h1>
+              </div>
+              <button class="text-button" id="restartButton" type="button">重新选择</button>
+            </div>
+            <div class="source-strip" id="sourceStrip"></div>
+            <article class="markdown-body" id="lessonBody"></article>
+            <div class="lesson-footer">
+              <div>
+                <strong>准备好后，把笔记放到一边</strong>
+                <p>下一屏开始闭卷测验，不会再次展示这段讲解。</p>
+              </div>
+              <button class="primary-button" id="beginQuizButton" type="button">开始闭卷测验</button>
+            </div>
+          </section>
+
+          <section class="quiz-view is-hidden" id="quizView">
+            <div class="quiz-topline">
+              <span class="eyebrow" id="quizProgress">题目 1 / 3</span>
+              <span class="difficulty-chip" id="difficultyChip">working</span>
+            </div>
+            <div class="quiz-card">
+              <div class="question-meta">
+                <span id="questionType">explain</span>
+                <span id="questionConcept"></span>
+              </div>
+              <h1 id="questionText"></h1>
+              <label class="answer-label" for="answerInput">用自己的话回答，不需要复述原句</label>
+              <textarea id="answerInput" rows="7" placeholder="写下你记得的机制、关系和边界…"></textarea>
+              <div class="hint-box is-hidden" id="hintBox"></div>
+              <div class="quiz-actions">
+                <button class="secondary-button" id="hintButton" type="button">给我一点提示</button>
+                <button class="primary-button" id="submitAnswerButton" type="button">提交回答</button>
+              </div>
+            </div>
+            <div class="feedback-card is-hidden" id="feedbackCard">
+              <div class="feedback-heading">
+                <span class="grade-chip" id="gradeChip"></span>
+                <strong id="verdictText"></strong>
+              </div>
+              <p id="feedbackText"></p>
+              <div class="model-answer">
+                <span>参考要点</span>
+                <p id="modelAnswerText"></p>
+              </div>
+              <button class="primary-button" id="nextButton" type="button">下一题</button>
+            </div>
+          </section>
+
+          <section class="summary-view is-hidden" id="summaryView">
+            <div class="summary-mark">✓</div>
+            <p class="eyebrow">本次学习完成</p>
+            <h1>已经保存到你的学习记录。</h1>
+            <p id="summaryText"></p>
+            <div class="summary-actions">
+              <button class="primary-button" id="finishButton" type="button">保存并结束</button>
+              <button class="secondary-button" id="newSessionButton" type="button">再学一篇</button>
+            </div>
+          </section>
+
+          <section class="error-state is-hidden" id="errorState">
+            <p class="eyebrow">没有完成</p>
+            <h2>这次没有生成学习内容</h2>
+            <p id="errorText"></p>
+            <button class="secondary-button" id="retryButton" type="button">返回重试</button>
+          </section>
+        </main>
+      </div>
+    </div>
+
+    <dialog id="settingsDialog" class="settings-dialog">
+      <form method="dialog" class="settings-form" id="settingsForm">
+        <div class="dialog-heading">
+          <div>
+            <p class="eyebrow">本地配置</p>
+            <h2>应用设置</h2>
+          </div>
+          <button class="icon-button dialog-close" value="cancel" aria-label="关闭" type="submit">
+            ×
+          </button>
+        </div>
+        <label>
+          <span>Obsidian vault 路径</span>
+          <input id="settingsVault" type="text" autocomplete="off" />
+        </label>
+        <label>
+          <span>Ollama 地址</span>
+          <input id="settingsOllamaUrl" type="text" autocomplete="off" />
+        </label>
+        <label>
+          <span>模型</span>
+          <select id="settingsModel"></select>
+        </label>
+        <label>
+          <span>每次送入模型的笔记上限</span>
+          <input id="settingsMaxChars" type="number" min="8000" max="40000" step="1000" />
+        </label>
+        <p class="settings-help">
+          长笔记会自动抽取重点章节。使用本地 Ollama 时，笔记只发往本机模型服务。
+        </p>
+        <div class="dialog-actions">
+          <button class="secondary-button" value="cancel" type="submit">取消</button>
+          <button class="primary-button" id="saveSettingsButton" value="default" type="button">
+            保存设置
+          </button>
+        </div>
+      </form>
+    </dialog>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <script src="/app.js"></script>
+  </body>
+</html>
